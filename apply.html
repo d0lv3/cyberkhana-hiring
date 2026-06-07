@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join CyberKhana — We're Hiring</title>
+<meta name="description" content="Apply to join CyberKhana. We're hiring Ambassadors, Technical Writers, Lab & CTF Creators, and Video Instructors.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0f1a;--card:#121829;--card-border:#1c2537;--accent:#a3e635;--accent-dim:rgba(163,230,53,.12);--accent-glow:rgba(163,230,53,.2);--white:#f1f5f9;--gray:#94a3b8;--dark-gray:#475569;--danger:#ef4444;--correct:#22c55e;--wrong:#ef4444}
+body{font-family:'Inter','IBM Plex Sans Arabic','IBM Plex Mono',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;line-height:1.7}
+.container{max-width:720px;margin:0 auto;padding:16px;position:relative;z-index:1}
+
+/* Nav */
+.nav{display:flex;align-items:center;justify-content:flex-start;padding:14px 0;margin-bottom:24px;border-bottom:1px solid var(--card-border);direction:ltr}
+.nav-logo img{height:44px;width:auto;display:block}
+
+/* Hero */
+.hero{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:36px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+.hero-session{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--accent);background:var(--accent-dim);padding:5px 14px;border-radius:99px;margin-bottom:16px;letter-spacing:.5px;font-family:'Inter',sans-serif}
+.hero-session::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;font-weight:900;font-size:clamp(1.4rem,5vw,2rem);color:var(--white);line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{color:var(--gray);font-size:.9rem;margin-top:8px}
+
+/* Progress */
+.progress-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.progress-info{display:flex;justify-content:space-between;font-size:.8rem;color:var(--gray);margin-bottom:8px;font-weight:600}
+.progress-bar{height:5px;background:#1e293b;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .5s ease;box-shadow:0 0 10px var(--accent-glow)}
+
+/* Field cards */
+.field-card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:22px;margin-bottom:14px;transition:border-color .3s,box-shadow .3s;animation:fadeIn .4s ease both}
+.field-card:hover{border-color:#2a3650}
+.field-card.completed{border-color:var(--correct);box-shadow:0 0 16px rgba(34,197,94,.1)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.field-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.field-num{font-family:'Inter',sans-serif;font-weight:800;font-size:.8rem;color:var(--bg);background:var(--accent);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.field-req{font-size:.7rem;color:var(--danger);font-weight:700;letter-spacing:.5px}
+.field-label{font-size:1rem;font-weight:700;margin-bottom:14px;line-height:1.8}
+.field-sublabel{font-size:.82rem;color:var(--gray);margin-top:-8px;margin-bottom:14px}
+
+/* Text inputs */
+.text-input{width:100%;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--card-border);color:var(--white);font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s}
+.text-input::placeholder{color:var(--dark-gray)}
+.text-input:focus{border-color:var(--accent)}
+.text-input:disabled{opacity:.5}
+
+textarea.text-input{min-height:120px;resize:vertical;line-height:1.6}
+
+/* Radio / option buttons */
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--card-border);cursor:pointer;transition:all .2s;font-size:.92rem;line-height:1.5}
+.opt:hover{border-color:rgba(163,230,53,.25);background:rgba(163,230,53,.03)}
+.opt.selected{border-color:var(--accent);background:var(--accent-dim)}
+.opt.disabled{pointer-events:none;opacity:.65}
+.radio{width:18px;height:18px;min-width:18px;border-radius:50%;border:2px solid var(--dark-gray);flex-shrink:0;position:relative;transition:border-color .2s;margin-top:3px}
+.opt.selected .radio{border-color:var(--accent)}
+.radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .15s}
+.opt.selected .radio::after{transform:scale(1)}
+.opt-title{font-weight:700;color:var(--white)}
+.opt-desc{font-size:.82rem;color:var(--gray);margin-top:2px;line-height:1.5}
+
+/* Role cards - enhanced */
+.role-card{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid var(--card-border);cursor:pointer;transition:all .3s;margin-bottom:8px}
+.role-card:last-child{margin-bottom:0}
+.role-card:hover{border-color:rgba(163,230,53,.25);background:rgba(163,230,53,.03);transform:translateY(-1px)}
+.role-card.selected{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 20px rgba(163,230,53,.08)}
+.role-card.selected .radio{border-color:var(--accent)}
+.role-card.selected .radio::after{transform:scale(1)}
+.role-icon{margin-top:2px;flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.role-icon svg{width:24px;height:24px}
+.opt-svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+.opt-svg svg{width:18px;height:18px}
+.role-info{flex:1;min-width:0}
+.role-title{font-weight:800;font-size:.95rem;color:var(--white);margin-bottom:4px}
+.role-card.selected .role-title{color:var(--accent)}
+.role-desc{font-size:.8rem;color:var(--gray);line-height:1.5}
+
+/* Conditional slide */
+.conditional-fields{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .3s ease;opacity:0}
+.conditional-fields.visible{max-height:500px;opacity:1;margin-top:14px}
+.conditional-inner{display:flex;flex-direction:column;gap:12px}
+
+/* Submit */
+.submit-wrap{text-align:center;padding:16px 0 40px}
+.btn-submit{padding:14px 44px;border:none;border-radius:10px;background:var(--accent);color:var(--bg);font-size:1rem;font-weight:800;font-family:inherit;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.btn-submit:hover{box-shadow:0 0 24px var(--accent-glow);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-submit .spinner{display:none;width:20px;height:20px;border:3px solid rgba(11,15,26,.2);border-top-color:var(--bg);border-radius:50%;animation:spin .6s linear infinite;margin:0 auto}
+.btn-submit.loading .spinner{display:block}
+.btn-submit.loading .btn-text{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Results */
+.results{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:36px 24px;text-align:center;margin-bottom:40px;animation:fadeIn .4s ease}
+.success-icon{width:100px;height:100px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid var(--correct);box-shadow:0 0 30px rgba(34,197,94,.15);font-size:2.8rem;animation:scaleIn .5s ease}
+@keyframes scaleIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.result-title{font-size:1.3rem;font-weight:900;margin-bottom:6px}
+.result-sub{font-size:.9rem;color:var(--gray);line-height:1.6}
+.submit-status{font-size:.85rem;color:var(--gray);margin-top:10px}
+.submit-status.success{color:var(--correct)}
+.submit-status.error{color:var(--danger)}
+
+/* Error message */
+.field-error{color:var(--danger);font-size:.8rem;margin-top:6px;display:none}
+.field-error.visible{display:block}
+
+/* Footer */
+.site-footer{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px 20px;margin:6px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:14px;direction:ltr}
+.footer-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.footer-brand img{height:36px;width:auto;display:block}
+.footer-divider{width:1px;height:34px;background:var(--dark-gray);flex-shrink:0}
+.footer-motto{font-family:'Inter',sans-serif;font-size:.84rem;color:var(--white);line-height:1.35;white-space:normal;max-width:340px}
+.footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.footer-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--card-border);border-radius:9px;background:rgba(255,255,255,.02);color:var(--white);font-size:.8rem;font-weight:700;font-family:'Inter',sans-serif;text-decoration:none;transition:all .2s}
+.footer-btn:hover{border-color:rgba(163,230,53,.35);background:var(--accent-dim);color:var(--accent)}
+
+.hidden{display:none!important}
+
+/* Responsive */
+@media(max-width:760px){
+  .site-footer{flex-direction:column;align-items:stretch}
+  .footer-actions{justify-content:flex-start}
+  .footer-motto{max-width:none}
+}
+@media(max-width:500px){
+  .hero{padding:24px 18px}
+  .field-card{padding:18px 16px}
+  .role-card{padding:14px 14px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Nav -->
+  <nav class="nav"><div class="nav-logo"><img src="CyberKhana_text_logo.png" alt="CyberKhana"></div></nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-session">APPLICATIONS OPEN</div>
+    <h1>Join the <em>CyberKhana</em> Team</h1>
+    <div class="hero-sub">We're hiring — 4 roles, 1 mission: Revolutionize Iraqi cybersecurity education.</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-info"><span>PROGRESS</span><span id="pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="pbar"></div></div>
+  </div>
+
+  <!-- Form Fields -->
+  <div id="formFields">
+
+    <!-- 1. Name -->
+    <div class="field-card" id="field-name" style="animation-delay:0s">
+      <div class="field-header">
+        <div class="field-num">1</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">What is your full name?</div>
+      <input type="text" class="text-input" id="inputName" placeholder="e.g. Ahmed Ali Hussein" oninput="onFieldChange()">
+      <div class="field-error" id="errorName">Please enter your full name.</div>
+    </div>
+
+    <!-- 2. Student or Graduated -->
+    <div class="field-card" id="field-status" style="animation-delay:.05s">
+      <div class="field-header">
+        <div class="field-num">2</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">Are you a student or have you graduated?</div>
+      <div class="options">
+        <div class="opt" onclick="pickStatus('student')">
+          <div class="radio"></div>
+          <span class="opt-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.1 2.7 3 6 3s6-1.9 6-3v-5"/></svg></span>
+          <span>Student — I'm currently enrolled</span>
+        </div>
+        <div class="opt" onclick="pickStatus('graduated')">
+          <div class="radio"></div>
+          <span class="opt-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--correct)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <span>Graduated — I've completed my studies</span>
+        </div>
+      </div>
+
+      <!-- Conditional: Student fields -->
+      <div class="conditional-fields" id="studentFields">
+        <div class="conditional-inner">
+          <div class="field-label" style="margin-bottom:6px;font-size:.92rem">Which university are you attending?</div>
+          <input type="text" class="text-input" id="inputUniversity" placeholder="e.g. University of Baghdad" oninput="onFieldChange()">
+
+          <div class="field-label" style="margin-bottom:6px;margin-top:8px;font-size:.92rem">What stage (year) are you in?</div>
+          <input type="text" class="text-input" id="inputStage" placeholder="e.g. 3rd year" oninput="onFieldChange()">
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Field of Study -->
+    <div class="field-card" id="field-study" style="animation-delay:.1s">
+      <div class="field-header">
+        <div class="field-num">3</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">What did you study (or are studying)?</div>
+      <input type="text" class="text-input" id="inputStudy" placeholder="e.g. Computer Science, Cybersecurity, Networking..." oninput="onFieldChange()">
+    </div>
+
+    <!-- 4. Phone Number -->
+    <div class="field-card" id="field-phone" style="animation-delay:.15s">
+      <div class="field-header">
+        <div class="field-num">4</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">What is your phone number?</div>
+      <input type="tel" class="text-input" id="inputPhone" placeholder="e.g. 07xxxxxxxxx" oninput="onFieldChange()">
+    </div>
+
+    <!-- 5. Contact -->
+    <div class="field-card" id="field-contact" style="animation-delay:.2s">
+      <div class="field-header">
+        <div class="field-num">5</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">How can we reach you? (Telegram, email, etc.)</div>
+      <div class="field-sublabel">Share your preferred contact — Telegram username, email, or any handle we can use to reach you.</div>
+      <input type="text" class="text-input" id="inputContact" placeholder="e.g. @yourhandle or your.email@gmail.com" oninput="onFieldChange()">
+    </div>
+
+    <!-- 6. Role -->
+    <div class="field-card" id="field-role" style="animation-delay:.25s">
+      <div class="field-header">
+        <div class="field-num">6</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">Which role are you applying for?</div>
+      <div class="field-sublabel">We are currently hiring for the following positions. Choose one:</div>
+
+      <div class="role-card" onclick="pickRole(this, 'CyberKhana Ambassador')">
+        <div class="radio"></div>
+        <div class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="12 3 21 10 3 10"/><line x1="6" y1="14" x2="6" y2="17"/><line x1="10" y1="14" x2="10" y2="17"/><line x1="14" y1="14" x2="14" y2="17"/><line x1="18" y1="14" x2="18" y2="17"/></svg></div>
+        <div class="role-info">
+          <div class="role-title">CyberKhana Ambassador</div>
+          <div class="role-desc">Bring the revolution to your campus. If you believe in our mission and know how to lead a room, apply to host official CyberKhana workshops and CTF experiences at your university.</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="pickRole(this, 'Technical Writer')">
+        <div class="radio"></div>
+        <div class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="role-info">
+          <div class="role-title">Technical Writer (Arabic & English)</div>
+          <div class="role-desc">Break down complex IT and security workflows into engaging, bilingual learning paths.</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="pickRole(this, 'Lab & CTF Creator')">
+        <div class="radio"></div>
+        <div class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v7l5 8a2 2 0 0 1-1.7 3H5.7A2 2 0 0 1 4 18l5-8V3z"/><line x1="9" y1="3" x2="15" y2="3"/><path d="M7.5 15.5h9"/></svg></div>
+        <div class="role-info">
+          <div class="role-title">Lab & CTF Creator</div>
+          <div class="role-desc">Architect the simulated, hands-on lab environments where our students execute what they learn.</div>
+        </div>
+      </div>
+
+      <div class="role-card" onclick="pickRole(this, 'Video Instructor')">
+        <div class="radio"></div>
+        <div class="role-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+        <div class="role-info">
+          <div class="role-title">Video Instructor</div>
+          <div class="role-desc">Be the face of our Academy, guiding students through practical techniques with energy and clarity.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Why should we choose you? -->
+    <div class="field-card" id="field-why" style="animation-delay:.3s">
+      <div class="field-header">
+        <div class="field-num">7</div>
+        <div class="field-req">REQUIRED</div>
+      </div>
+      <div class="field-label">Why should we choose you?</div>
+      <div class="field-sublabel">Tell us about yourself, your experience, and why you'd be a great fit for this role.</div>
+      <textarea class="text-input" id="inputWhy" placeholder="Write your answer here..." oninput="onFieldChange()"></textarea>
+    </div>
+
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-wrap" id="submitWrap">
+    <button class="btn-submit" id="submitBtn" disabled onclick="submitForm()">
+      <span class="btn-text">Submit Application</span>
+      <div class="spinner"></div>
+    </button>
+  </div>
+
+  <!-- Result -->
+  <div class="results hidden" id="results">
+    <div class="success-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--correct)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="48" height="48"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="result-title">Application Submitted!</div>
+    <div class="result-sub">Thank you for your interest in joining CyberKhana.<br>We'll review your application and get back to you soon.</div>
+    <div class="submit-status" id="submitStatus"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="logo1.png" alt="CyberKhana mark">
+      <div class="footer-divider"></div>
+      <div class="footer-motto">Revolutionizing the Iraqi Cybersecurity Education Landscape.</div>
+    </div>
+    <div class="footer-actions">
+      <a class="footer-btn" href="https://www.instagram.com/cyberkhana" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="footer-btn" href="https://t.me/cyberkhana" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a class="footer-btn" href="https://www.linkedin.com/company/cyberkhana/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="footer-btn" href="https://www.cyberkhana.tech" target="_blank" rel="noopener noreferrer">Website</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// STEP: Paste your Google Apps Script Web App URL below:
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKLkn50LIgx4KtOhNVSpD33y8clJVGM_h9rJL-byQIYEoP7jLdLCj1OxOrwfS2k64X/exec";
+// ============================================================
+
+// State
+let selectedStatus = null;   // 'student' or 'graduated'
+let selectedRole = null;      // role string
+
+const TOTAL_FIELDS = 7; // name, status, study, phone, contact, role, why
+
+function countCompleted() {
+  let count = 0;
+  if (document.getElementById('inputName').value.trim().length >= 2) count++;
+  if (selectedStatus) {
+    if (selectedStatus === 'student') {
+      const uni = document.getElementById('inputUniversity').value.trim();
+      const stage = document.getElementById('inputStage').value.trim();
+      if (uni && stage) count++;
+    } else {
+      count++;
+    }
+  }
+  if (document.getElementById('inputStudy').value.trim()) count++;
+  if (document.getElementById('inputPhone').value.trim()) count++;
+  if (document.getElementById('inputContact').value.trim()) count++;
+  if (selectedRole) count++;
+  if (document.getElementById('inputWhy').value.trim().length >= 10) count++;
+  return count;
+}
+
+function updateProgress() {
+  const count = countCompleted();
+  const pct = Math.round((count / TOTAL_FIELDS) * 100);
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+
+  // Update field card completed states
+  updateCardState('field-name', document.getElementById('inputName').value.trim().length >= 2);
+
+  if (selectedStatus === 'student') {
+    const uni = document.getElementById('inputUniversity').value.trim();
+    const stage = document.getElementById('inputStage').value.trim();
+    updateCardState('field-status', uni && stage);
+  } else {
+    updateCardState('field-status', !!selectedStatus);
+  }
+
+  updateCardState('field-study', !!document.getElementById('inputStudy').value.trim());
+  updateCardState('field-phone', !!document.getElementById('inputPhone').value.trim());
+  updateCardState('field-contact', !!document.getElementById('inputContact').value.trim());
+  updateCardState('field-role', !!selectedRole);
+  updateCardState('field-why', document.getElementById('inputWhy').value.trim().length >= 10);
+
+  // Enable/disable submit
+  document.getElementById('submitBtn').disabled = count < TOTAL_FIELDS;
+}
+
+function updateCardState(cardId, completed) {
+  const card = document.getElementById(cardId);
+  if (completed) {
+    card.classList.add('completed');
+  } else {
+    card.classList.remove('completed');
+  }
+}
+
+function onFieldChange() {
+  updateProgress();
+}
+
+function pickStatus(status) {
+  selectedStatus = status;
+  const opts = document.querySelectorAll('#field-status > .options .opt');
+  opts.forEach(o => o.classList.remove('selected'));
+
+  if (status === 'student') {
+    opts[0].classList.add('selected');
+    document.getElementById('studentFields').classList.add('visible');
+  } else {
+    opts[1].classList.add('selected');
+    document.getElementById('studentFields').classList.remove('visible');
+    // Clear student fields
+    document.getElementById('inputUniversity').value = '';
+    document.getElementById('inputStage').value = '';
+  }
+
+  updateProgress();
+}
+
+function pickRole(el, role) {
+  selectedRole = role;
+  document.querySelectorAll('.role-card').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  updateProgress();
+}
+
+function submitForm() {
+  // Validate
+  const name = document.getElementById('inputName').value.trim();
+  const study = document.getElementById('inputStudy').value.trim();
+  const phone = document.getElementById('inputPhone').value.trim();
+  const contact = document.getElementById('inputContact').value.trim();
+  const why = document.getElementById('inputWhy').value.trim();
+
+  if (!name || name.length < 2) {
+    showError('errorName');
+    document.getElementById('inputName').focus();
+    return;
+  }
+
+  if (!selectedStatus || !study || !phone || !contact || !selectedRole || why.length < 10) {
+    return;
+  }
+
+  // Build data
+  const data = {
+    name: name,
+    status: selectedStatus,
+    university: selectedStatus === 'student' ? document.getElementById('inputUniversity').value.trim() : 'N/A',
+    stage: selectedStatus === 'student' ? document.getElementById('inputStage').value.trim() : 'N/A',
+    study: study,
+    phone: phone,
+    contact: contact,
+    role: selectedRole,
+    why: why,
+    timestamp: new Date().toISOString()
+  };
+
+  // Loading state
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  // Disable all inputs
+  document.querySelectorAll('.text-input').forEach(i => i.disabled = true);
+  document.querySelectorAll('.opt, .role-card').forEach(o => o.classList.add('disabled'));
+
+  const status = document.getElementById('submitStatus');
+
+  if (SCRIPT_URL === "YOUR_SCRIPT_URL_HERE") {
+    btn.classList.remove('loading');
+    document.getElementById('submitWrap').classList.add('hidden');
+    document.getElementById('results').classList.remove('hidden');
+    status.textContent = '⚠️ Google Sheet not connected yet';
+    status.className = 'submit-status error';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(() => {
+    btn.classList.remove('loading');
+    document.getElementById('submitWrap').classList.add('hidden');
+    document.getElementById('results').classList.remove('hidden');
+    status.textContent = '✓ Your application has been recorded successfully';
+    status.className = 'submit-status success';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }).catch(() => {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    document.getElementById('submitWrap').classList.add('hidden');
+    document.getElementById('results').classList.remove('hidden');
+    status.textContent = '✗ Submission failed — please try again';
+    status.className = 'submit-status error';
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+function showError(id) {
+  document.getElementById(id).classList.add('visible');
+  setTimeout(() => document.getElementById(id).classList.remove('visible'), 3000);
+}
+</script>
+</body>
+</html>
